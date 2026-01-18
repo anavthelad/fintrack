@@ -1,0 +1,1232 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap');
+
+:root {
+  --bg:#020617;
+  --glass:rgba(15,23,42,0.85);
+  --border:rgba(255,255,255,0.06);
+  --accent:#2dd4bf;
+  --text:#e5e7eb;
+  --muted:#94a3b8;
+  --danger:#ef4444;
+  --success:#22c55e;
+}
+
+* { box-sizing:border-box; }
+
+body {
+  margin:0;
+  font-family:Inter,sans-serif;
+  background:radial-gradient(circle at top,#020617,#010314);
+  color:var(--text);
+  letter-spacing:0.15px;
+}
+
+/* ---------- Header ---------- */
+.app-header {
+  height:64px;
+  padding:0 32px;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  background:linear-gradient(180deg,rgba(2,6,23,.9),rgba(2,6,23,.6));
+  backdrop-filter:blur(20px);
+  border-bottom:1px solid var(--border);
+}
+
+.logo {
+  display:flex;
+  align-items:center;
+  gap:12px;
+}
+
+.logo-icon {
+  width:36px;
+  height:36px;
+  border-radius:12px;
+  background:linear-gradient(135deg,#2dd4bf,#14b8a6);
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  font-size:18px;
+  color:#020617;
+  box-shadow:0 6px 18px rgba(45,212,191,0.4);
+}
+
+.primary-btn {
+  background:linear-gradient(135deg,#2dd4bf,#14b8a6);
+  border:none;
+  padding:10px 20px;
+  border-radius:12px;
+  color:#020617;
+  font-weight:600;
+  cursor:pointer;
+  box-shadow:0 8px 20px rgba(45,212,191,0.35);
+  transition:all .25s ease;
+}
+
+.primary-btn:hover {
+  transform:translateY(-1px);
+  box-shadow:0 12px 28px rgba(45,212,191,0.45);
+}
+
+/* ---------- Layout ---------- */
+.app-container {
+  max-width:1320px;
+  margin:0 auto;
+  padding:36px;
+}
+
+.main-grid {
+  display:grid;
+  grid-template-columns:2fr 1fr;
+  gap:32px;
+  align-items:start;
+}
+
+.left-column,
+.right-column {
+  display:flex;
+  flex-direction:column;
+  gap:32px;
+}
+
+/* ---------- Cards ---------- */
+.card {
+  background:linear-gradient(180deg,rgba(15,23,42,.9),rgba(2,6,23,.95));
+  border:1px solid rgba(255,255,255,0.05);
+  border-radius:24px;
+  padding:28px;
+  box-shadow:
+    0 30px 60px rgba(0,0,0,.55),
+    inset 0 1px 0 rgba(255,255,255,0.04);
+  transition:transform .25s ease, box-shadow .25s ease;
+}
+
+.card:hover {
+  transform:translateY(-2px);
+  box-shadow:0 36px 70px rgba(0,0,0,.6);
+}
+
+.card h2 {
+  font-size:13px;
+  text-transform:uppercase;
+  color:var(--muted);
+  margin-bottom:14px;
+  letter-spacing:0.25px;
+}
+
+/* ---------- Balance ---------- */
+.balance-amount {
+  font-size:40px;
+  font-weight:700;
+  font-feature-settings:"tnum";
+}
+
+.balance-stats {
+  display:flex;
+  gap:28px;
+  margin-top:16px;
+}
+
+.stat {
+  display:flex;
+  align-items:center;
+  gap:10px;
+  font-size:14px;
+  font-weight:500;
+  opacity:.85;
+}
+
+.stat span {
+  padding:6px 12px;
+  border-radius:999px;
+  font-weight:600;
+}
+
+.stat.income span { background:rgba(34,197,94,.18); color:var(--success); }
+.stat.expense span { background:rgba(239,68,68,.18); color:var(--danger); }
+
+/* ---------- Small Cards ---------- */
+.small-cards {
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:28px;
+}
+
+.small {
+  height:165px;
+  display:flex;
+  flex-direction:column;
+  justify-content:center;
+}
+
+.small-value {
+  font-size:30px;
+  font-weight:600;
+  margin-top:6px;
+  font-feature-settings:"tnum";
+}
+
+.small-label {
+  font-size:13px;
+  color:var(--muted);
+  opacity:.8;
+}
+
+.success { color:var(--success); }
+
+/* ---------- Chart ---------- */
+.chart canvas {
+  width:100%!important;
+  height:240px!important;
+  filter:drop-shadow(0 8px 18px rgba(0,0,0,.4));
+}
+
+/* ---------- Tips ---------- */
+.tips-list {
+  padding-left:18px;
+  margin:0;
+  transition:opacity .3s ease;
+}
+
+.tips-list li {
+  margin-bottom:10px;
+  font-size:14px;
+  color:var(--muted);
+}
+
+/* ---------- Transactions ---------- */
+.transactions li {
+  display:grid;
+  grid-template-columns:1fr auto;
+  align-items:center;
+  padding:16px 0;
+  border-bottom:1px solid var(--border);
+  font-size:14px;
+}
+
+.transactions li:last-child { border-bottom:none; }
+
+.transaction-desc { color:#cbd5f5; font-weight:500; }
+.transaction-amount { font-weight:600; }
+
+.transaction-amount.income { color:var(--success); }
+.transaction-amount.expense { color:var(--danger); }
+
+/* ---------- Modal ---------- */
+.modal {
+  position:fixed;
+  inset:0;
+  background:rgba(2,6,23,.9);
+  backdrop-filter:blur(14px);
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  z-index:50;
+}
+
+.hidden { display:none; }
+
+.modal-box {
+  width:380px;
+  padding:26px;
+  border-radius:20px;
+  background:#020617;
+  border:1px solid var(--border);
+  box-shadow:0 24px 50px rgba(0,0,0,.7);
+}
+
+input, select {
+  width:100%;
+  margin:10px 0;
+  padding:11px 14px;
+  border-radius:12px;
+  background:#020617;
+  border:1px solid var(--border);
+  color:white;
+}
+
+.modal-box button:not(.modal-close) {
+  width:100%;
+  margin-top:14px;
+  background:linear-gradient(135deg,#2dd4bf,#14b8a6);
+  border:none;
+  border-radius:14px;
+  padding:13px 0;
+  font-weight:600;
+  color:#020617;
+  box-shadow:0 10px 28px rgba(45,212,191,.4);
+  transition:all .25s ease;
+}
+
+.modal-box button:hover {
+  transform:translateY(-1px);
+  box-shadow:0 14px 36px rgba(45,212,191,.5);
+}
+
+/* ---------- Misc ---------- */
+.recent-header {
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  margin-bottom:14px;
+}
+
+.small-btn {
+  padding:6px 14px;
+  font-size:12px;
+  border-radius:999px;
+}
+
+.danger {
+  background:linear-gradient(135deg,#ef4444,#f87171);
+  color:white;
+}
+
+/* ---------- Swipe Cursor ---------- */
+#tipsCard { cursor:grab; }
+#tipsCard:active { cursor:grabbing; }
+
+/* ---------- Responsive ---------- */
+@media (max-width:900px) {
+  .main-grid { grid-template-columns:1fr; }
+}
+/* ===== Fixed Header Add-on ===== */
+
+.app-header {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  z-index: 1000;
+}
+
+/* Push content below fixed header */
+body {
+  padding-top: 84px;
+}
+
+/* ===== HEADER SIZE UPGRADE ===== */
+
+.app-header {
+  height: 96px;                     /* bigger header */
+  padding: 0 56px;                  /* more horizontal breathing room */
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  background: linear-gradient(
+    180deg,
+    rgba(2,6,23,0.95),
+    rgba(2,6,23,0.7)
+  );
+  backdrop-filter: blur(24px);
+  border-bottom: 1px solid rgba(255,255,255,0.06);
+}
+
+/* Logo container */
+.logo {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+
+/* Logo icon */
+.logo-icon {
+  width: 52px;
+  height: 52px;
+  font-size: 26px;
+  border-radius: 14px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: linear-gradient(135deg, #2dd4bf, #0ea5e9);
+  box-shadow: 0 8px 24px rgba(45,212,191,0.35);
+}
+
+/* FinanceFlow text */
+.logo h1 {
+  font-size: 28px;
+  font-weight: 700;
+  letter-spacing: 0.6px;
+}
+
+/* Add Transaction button */
+.primary-btn {
+  height: 48px;
+  padding: 0 26px;
+  font-size: 15px;
+  border-radius: 14px;
+}
+/* ===== UNIFIED GLASS DROPDOWN ===== */
+
+.custom-dropdown {
+  position: relative;
+  width: 100%;
+  user-select: none;
+  font-size: 14px;
+}
+
+.dropdown-selected {
+  padding: 14px 16px;
+  border-radius: 14px;
+  background: linear-gradient(180deg, rgba(15,23,42,0.9), rgba(2,6,23,0.95));
+  border: 1px solid rgba(255,255,255,0.08);
+  color: #e5e7eb;
+  cursor: pointer;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  box-shadow: 0 10px 30px rgba(0,0,0,0.45);
+  transition: all 0.25s ease;
+}
+
+.dropdown-selected::after {
+  content: "▾";
+  color: #94a3b8;
+  font-size: 12px;
+}
+
+.dropdown-selected:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 14px 36px rgba(0,0,0,0.6);
+}
+
+.dropdown-menu {
+  position: absolute;
+  top: calc(100% + 10px);
+  left: 0;
+  right: 0;
+  background: rgba(2,6,23,0.95);
+  border-radius: 16px;
+  padding: 8px;
+  backdrop-filter: blur(20px);
+  border: 1px solid rgba(255,255,255,0.06);
+  box-shadow: 0 30px 80px rgba(0,0,0,0.75);
+  opacity: 0;
+  transform: translateY(-8px);
+  pointer-events: none;
+  transition: all 0.25s ease;
+  z-index: 999;
+}
+
+.custom-dropdown.open .dropdown-menu {
+  opacity: 1;
+  transform: translateY(0);
+  pointer-events: auto;
+}
+
+.dropdown-item {
+  padding: 12px 14px;
+  border-radius: 12px;
+  cursor: pointer;
+  color: #e5e7eb;
+  transition: all 0.2s ease;
+}
+
+.dropdown-item:hover {
+  background: linear-gradient(135deg, rgba(45,212,191,0.25), rgba(14,165,233,0.25));
+  color: white;
+}
+/* ===== GLASS INPUT FIELDS ===== */
+
+.modal-box input {
+  width: 100%;
+  padding: 14px 16px;
+  border-radius: 14px;
+  background: linear-gradient(180deg, rgba(15,23,42,0.9), rgba(2,6,23,0.95));
+  border: 1px solid rgba(255,255,255,0.08);
+  color: #e5e7eb;
+  font-size: 14px;
+  box-shadow: 0 10px 30px rgba(0,0,0,0.45);
+  backdrop-filter: blur(14px);
+  transition: all 0.25s ease;
+}
+
+.modal-box input::placeholder {
+  color: #94a3b8;
+}
+
+.modal-box input:focus {
+  outline: none;
+  border-color: #2dd4bf;
+  box-shadow: 0 0 0 2px rgba(45,212,191,0.35),
+              0 14px 40px rgba(0,0,0,0.6);
+}
+
+/* Space consistency */
+.modal-box > * {
+  margin-bottom: 14px;
+}
+
+.modal-box > *:last-child {
+  margin-bottom: 0;
+}
+/* ===== KEEP INPUT DARK WHEN TYPING ===== */
+
+.modal-box input {
+  background: linear-gradient(180deg, rgba(15,23,42,0.9), rgba(2,6,23,0.95)) !important;
+  color: #e5e7eb !important;
+}
+
+.modal-box input:focus,
+.modal-box input:not(:placeholder-shown) {
+  background: linear-gradient(180deg, rgba(15,23,42,0.9), rgba(2,6,23,0.95)) !important;
+  color: #e5e7eb !important;
+}
+
+.modal-box input:-webkit-autofill {
+  -webkit-box-shadow: 0 0 0px 1000px rgba(2,6,23,0.95) inset !important;
+  -webkit-text-fill-color: #e5e7eb !important;
+}
+/* ===== UNIFY OUTLINES & FOCUS RINGS ===== */
+
+.modal-box input,
+.dropdown-selected {
+  border: 1px solid rgba(255,255,255,0.08) !important;
+  box-shadow: 0 10px 30px rgba(0,0,0,0.45);
+}
+
+/* Remove native outlines */
+.modal-box input:focus,
+.dropdown-selected:focus {
+  outline: none;
+}
+
+/* Unified focus glow */
+.modal-box input:focus,
+.custom-dropdown.open .dropdown-selected {
+  border-color: #2dd4bf !important;
+  box-shadow: 0 0 0 2px rgba(45,212,191,0.35),
+              0 14px 40px rgba(0,0,0,0.6);
+}
+
+/* Remove browser inner focus shadows */
+.modal-box input::-moz-focus-inner {
+  border: 0;
+}
+
+.modal-box input:focus-visible {
+  outline: none;
+}
+/* ===== FORCE FLOATING CLOSE ICON ===== */
+
+.modal-close {
+  all: unset !important;
+  position: absolute !important;
+  top: -14px !important;
+  right: -14px !important;
+  width: 28px !important;
+  height: 28px !important;
+  border-radius: 50% !important;
+  background: rgba(2,6,23,0.9) !important;
+  border: 1px solid rgba(255,255,255,0.08) !important;
+  color: #e5e7eb !important;
+  font-size: 14px !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  cursor: pointer !important;
+  backdrop-filter: blur(10px) !important;
+  box-shadow: 0 6px 18px rgba(0,0,0,0.6) !important;
+  transition: all 0.2s ease !important;
+  z-index: 999 !important;
+}
+
+.modal-close:hover {
+  background: rgba(45,212,191,0.18) !important;
+  border-color: #2dd4bf !important;
+  color: #ffffff !important;
+  transform: scale(1.12) !important;
+}
+.modal-close {
+  all: unset !important;
+  position: absolute !important;
+  top: -14px !important;
+  right: -14px !important;
+  width: 28px !important;
+  height: 28px !important;
+  border-radius: 50% !important;
+  background: rgba(2,6,23,0.9) !important;
+  border: 1px solid rgba(255,255,255,0.08) !important;
+  color: #e5e7eb !important;
+  font-size: 14px !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  cursor: pointer !important;
+  backdrop-filter: blur(10px) !important;
+  box-shadow: 0 6px 18px rgba(0,0,0,0.6) !important;
+  transition: all 0.2s ease !important;
+  z-index: 999 !important;
+}
+
+.modal-close:hover {
+  background: rgba(45,212,191,0.18) !important;
+  border-color: #2dd4bf !important;
+  color: #ffffff !important;
+  transform: scale(1.12) !important;
+}
+/* ===== FLOATING MINIMAL CLOSE BUTTON ===== */
+
+.modal-box {
+  position: relative;
+}
+
+.modal-close {
+  all: unset;
+  position: absolute;
+  top: -14px;
+  right: -14px;
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  background: rgba(2,6,23,0.9);
+  border: 1px solid rgba(255,255,255,0.08);
+  color: #e5e7eb;
+  font-size: 14px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  backdrop-filter: blur(10px);
+  box-shadow: 0 6px 18px rgba(0,0,0,0.6);
+  transition: all 0.2s ease;
+  z-index: 20;
+}
+
+.modal-close:hover {
+  background: rgba(45,212,191,0.18);
+  border-color: #2dd4bf;
+  color: #ffffff;
+  transform: scale(1.12);
+}
+/* ===== HEADER SIZE REDUCTION ===== */
+
+.app-header {
+  height: 80px !important;       /* was 96px */
+  padding: 0 40px !important;    /* slightly tighter sides */
+  backdrop-filter: blur(18px);   /* a bit crisper */
+}
+
+/* Reduce logo size */
+.logo-icon {
+  width: 40px !important;
+  height: 40px !important;
+  font-size: 20px !important;
+  border-radius: 12px;
+}
+
+/* Reduce FinanceFlow text */
+.logo h1 {
+  font-size: 25px !important;
+  letter-spacing: 0.4px;
+}
+
+/* Reduce Add Transaction button */
+.primary-btn {
+  height: 44px !important;
+  padding: 0 22px !important;
+  font-size: 14px !important;
+  border-radius: 12px;
+}
+/* ===== NEUTRAL AAA DARK THEME OVERRIDE ===== */
+
+:root {
+  /* Core */
+  --bg: #000000;        /* Base */
+  --glass: rgba(23,23,23,0.9);  /* #171717 */
+  --border: rgba(255,255,255,0.08);
+
+  /* Text */
+  --text: #F5F5F5;      /* 900 */
+  --muted: #A3A3A3;     /* 600 */
+
+  /* Accents */
+  --accent: #5EEAD4;    /* keep your teal but soften slightly */
+
+  /* Status */
+  --success: #22C55E;
+  --danger: #EF4444;
+}
+
+/* Background */
+body {
+  background: radial-gradient(circle at top, #0A0A0A, #000000) !important;
+  color: var(--text);
+}
+
+/* Cards */
+.card {
+  background: linear-gradient(180deg, #171717, #0A0A0A) !important;
+  border: 1px solid rgba(255,255,255,0.06) !important;
+  box-shadow: 0 30px 60px rgba(0,0,0,0.8),
+              inset 0 1px 0 rgba(255,255,255,0.03) !important;
+}
+
+/* Header */
+.app-header {
+  background: linear-gradient(180deg, #0A0A0A, #000000) !important;
+  border-bottom: 1px solid rgba(255,255,255,0.06);
+}
+
+/* Inputs */
+.modal-box input,
+.dropdown-selected {
+  background: linear-gradient(180deg, #171717, #0A0A0A) !important;
+  border: 1px solid rgba(255,255,255,0.08) !important;
+  color: #F5F5F5 !important;
+}
+
+/* Dropdown menu */
+.dropdown-menu {
+  background: #0A0A0A !important;
+  border: 1px solid rgba(255,255,255,0.08);
+}
+
+/* Muted labels */
+.small-label,
+.card h2,
+.tips-list li {
+  color: var(--muted) !important;
+}
+
+/* Accent glow refinement */
+.primary-btn {
+  background: linear-gradient(135deg, #5EEAD4, #2DD4BF) !important;
+  box-shadow: 0 10px 28px rgba(94,234,212,0.35) !important;
+}
+
+/* Chart */
+.chart canvas {
+  filter: drop-shadow(0 8px 20px rgba(0,0,0,0.8)) !important;
+}
+
+/* Transactions */
+.transaction-desc {
+  color: #E5E5E5 !important;
+}
+
+/* Quick tips bullets */
+.tips-list li::marker {
+  color: var(--accent);
+}
+
+/* Modal overlay */
+.modal {
+  background: rgba(0,0,0,0.85) !important;
+}
+
+/* Close button */
+.modal-close {
+  background: #0A0A0A !important;
+  border: 1px solid rgba(255,255,255,0.08) !important;
+}
+/* ===== NEUTRAL GREY-WHITE ACCENT OVERRIDE ===== */
+
+/* Replace accent system */
+:root {
+  --accent: #E5E5E5;     /* light grey / near-white */
+  --accent-soft: #A3A3A3;
+}
+
+/* Buttons */
+.primary-btn,
+.modal-box button:not(.modal-close) {
+  background: linear-gradient(135deg, #F5F5F5, #D4D4D4) !important;
+  color: #020617 !important;
+  box-shadow: 0 10px 26px rgba(255,255,255,0.25) !important;
+}
+
+.primary-btn:hover,
+.modal-box button:hover {
+  box-shadow: 0 14px 34px rgba(255,255,255,0.35) !important;
+  transform: translateY(-1px);
+}
+
+/* Dropdown focus & open */
+.custom-dropdown.open .dropdown-selected,
+.modal-box input:focus {
+  border-color: #E5E5E5 !important;
+  box-shadow: 0 0 0 2px rgba(255,255,255,0.25),
+              0 14px 40px rgba(0,0,0,0.6) !important;
+}
+
+/* Dropdown hover */
+.dropdown-item:hover {
+  background: rgba(255,255,255,0.08) !important;
+  color: #FFFFFF !important;
+}
+
+/* Quick tips bullet */
+.tips-list li::marker {
+  color: #E5E5E5 !important;
+}
+
+/* Chart line override */
+.chart canvas {
+  filter: none !important;
+}
+
+/* Chart colors */
+:root {
+  --chart-line: #E5E5E5;
+}
+
+/* Override Chart.js inline colors if present */
+canvas {
+  --chart-color: #E5E5E5;
+}
+
+/* Success / danger keep subtle */
+.transaction-amount.income {
+  color: #A3A3A3 !important;
+}
+
+.transaction-amount.expense {
+  color: #737373 !important;
+}
+
+/* Logo icon gradient neutralization */
+.logo-icon {
+  background: linear-gradient(135deg, #E5E5E5, #A3A3A3) !important;
+  box-shadow: 0 6px 16px rgba(255,255,255,0.25) !important;
+}
+
+/* Remove cyan focus outlines everywhere */
+*:focus {
+  outline-color: #E5E5E5 !important;
+}
+/* ===== FULL NEUTRAL FINTECH THEME OVERRIDE ===== */
+
+/* Kill all blue bias in backgrounds */
+body {
+  background: radial-gradient(circle at top, #0A0A0A, #000000) !important;
+}
+
+/* Cards and modal surfaces */
+.card,
+.modal-box {
+  background: linear-gradient(180deg, #0A0A0A, #000000) !important;
+  border-color: rgba(255,255,255,0.05) !important;
+}
+
+/* Header bar */
+.app-header {
+  background: linear-gradient(180deg, #0A0A0A, #000000) !important;
+}
+
+/* Inputs */
+.modal-box input,
+.dropdown-selected {
+  background: linear-gradient(180deg, #0A0A0A, #000000) !important;
+  color: #F5F5F5 !important;
+}
+
+/* Dropdown menu */
+.dropdown-menu {
+  background: #000000 !important;
+}
+
+/* Remove bluish inner glow */
+.modal-box input,
+.dropdown-selected,
+.card,
+.modal-box {
+  box-shadow:
+    0 20px 40px rgba(0,0,0,0.7),
+    inset 0 1px 0 rgba(255,255,255,0.04) !important;
+}
+
+/* Chart area neutral */
+.chart canvas {
+  filter: grayscale(100%) brightness(1.1) !important;
+}
+
+/* Neutralize focus rings */
+.modal-box input:focus,
+.custom-dropdown.open .dropdown-selected {
+  border-color: #D4D4D4 !important;
+  box-shadow: 0 0 0 2px rgba(255,255,255,0.18),
+              0 20px 40px rgba(0,0,0,0.7) !important;
+}
+
+/* Headings */
+h1, h2, h3 {
+  color: #FAFAFA !important;
+}
+
+/* Muted text */
+.small-label,
+.tips-list li,
+.stat {
+  color: #A3A3A3 !important;
+}
+
+/* Remove teal from charts */
+canvas {
+  --chart-color: #D4D4D4;
+}
+
+/* Ensure logo has no blue tint */
+.logo-icon {
+  background: linear-gradient(135deg, #F5F5F5, #A3A3A3) !important;
+  box-shadow: 0 6px 14px rgba(255,255,255,0.25) !important;
+}
+
+/* Buttons pure neutral */
+.primary-btn,
+.modal-box button:not(.modal-close) {
+  background: linear-gradient(180deg, #FAFAFA, #D4D4D4) !important;
+  color: #020617 !important;
+  box-shadow: 0 10px 22px rgba(255,255,255,0.25) !important;
+}
+
+/* Hover */
+.primary-btn:hover {
+  box-shadow: 0 14px 30px rgba(255,255,255,0.35) !important;
+}
+
+/* Close button neutral */
+.modal-close {
+  background: #000000 !important;
+  border-color: rgba(255,255,255,0.1) !important;
+  color: #F5F5F5 !important;
+}
+
+/* Tips card highlight */
+#tipsCard {
+  background: linear-gradient(180deg, #0A0A0A, #000000) !important;
+}
+/* ===== KILL ALL BLUE ON FOCUS / ACTIVE / SELECT ===== */
+
+/* Inputs */
+.modal-box input:focus,
+.modal-box input:active,
+.modal-box input:focus-visible {
+  background: linear-gradient(180deg, #0A0A0A, #000000) !important;
+  border-color: #D4D4D4 !important;
+  box-shadow: 0 0 0 2px rgba(255,255,255,0.25),
+              0 20px 40px rgba(0,0,0,0.7) !important;
+  color: #FAFAFA !important;
+}
+
+/* Dropdown selected when open */
+.custom-dropdown.open .dropdown-selected {
+  background: linear-gradient(180deg, #0A0A0A, #000000) !important;
+  border-color: #D4D4D4 !important;
+  box-shadow: 0 0 0 2px rgba(255,255,255,0.25),
+              0 20px 40px rgba(0,0,0,0.7) !important;
+}
+
+/* Remove browser blue outline */
+*:focus {
+  outline: none !important;
+}
+
+/* Remove Chrome autofill blue */
+.modal-box input:-webkit-autofill,
+.modal-box input:-webkit-autofill:focus,
+.modal-box input:-webkit-autofill:hover,
+.modal-box input:-webkit-autofill:active {
+  -webkit-box-shadow: 0 0 0 1000px #000000 inset !important;
+  -webkit-text-fill-color: #FAFAFA !important;
+  caret-color: #FAFAFA !important;
+}
+
+/* Remove selection highlight blue */
+::selection {
+  background: rgba(255,255,255,0.2) !important;
+  color: #FFFFFF !important;
+}
+
+/* Buttons active state */
+.primary-btn:focus,
+.primary-btn:active {
+  background: linear-gradient(180deg, #FAFAFA, #D4D4D4) !important;
+  box-shadow: 0 0 0 2px rgba(255,255,255,0.25),
+              0 16px 30px rgba(0,0,0,0.6) !important;
+}
+
+/* Remove Chart.js blue glow */
+canvas {
+  filter: grayscale(100%) brightness(1.05) contrast(1.1) !important;
+}
+/* ===== FORCE CLOSE (X) BUTTON TO PURE WHITE ===== */
+
+.modal-close {
+  background: #000000 !important;
+  border-color: #FFFFFF !important;
+  color: #FFFFFF !important;
+  box-shadow: 0 0 0 1px rgba(255,255,255,0.25),
+              0 8px 20px rgba(0,0,0,0.8) !important;
+}
+
+/* Hover */
+.modal-close:hover {
+  background: #FFFFFF !important;
+  color: #000000 !important;
+  border-color: #FFFFFF !important;
+  box-shadow: 0 0 0 2px rgba(255,255,255,0.5),
+              0 12px 30px rgba(0,0,0,0.9) !important;
+  transform: scale(1.1) !important;
+}
+
+/* Focus / Active (keyboard click) */
+.modal-close:focus,
+.modal-close:active {
+  background: #FFFFFF !important;
+  color: #000000 !important;
+  border-color: #FFFFFF !important;
+  box-shadow: 0 0 0 3px rgba(255,255,255,0.6),
+              0 14px 34px rgba(0,0,0,0.9) !important;
+  outline: none !important;
+}
+/* ===== FORCE NEUTRAL EVEN AFTER TEXT ENTRY ===== */
+
+.modal-box input {
+  background: linear-gradient(180deg, #0f0f12, #08080a) !important;
+  border: 1px solid rgba(255,255,255,0.14) !important;
+  color: #f1f5f9 !important;
+  box-shadow: none !important;
+}
+
+/* When text is entered */
+.modal-box input:not(:placeholder-shown),
+.modal-box input:valid {
+  background: linear-gradient(180deg, #0f0f12, #08080a) !important;
+  border: 1px solid rgba(255,255,255,0.14) !important;
+  color: #f1f5f9 !important;
+  box-shadow: none !important;
+}
+
+/* When focused AND filled */
+.modal-box input:focus:not(:placeholder-shown),
+.modal-box input:focus:valid {
+  background: linear-gradient(180deg, #121215, #0a0a0c) !important;
+  border-color: #e5e7eb !important;
+  box-shadow: 0 0 0 1px rgba(255,255,255,0.2) !important;
+}
+
+/* Kill any lingering webkit blue */
+.modal-box input:-webkit-autofill,
+.modal-box input:-webkit-autofill:focus,
+.modal-box input:-webkit-autofill:hover {
+  -webkit-box-shadow: 0 0 0 1000px #0a0a0c inset !important;
+  -webkit-text-fill-color: #f1f5f9 !important;
+  caret-color: #f1f5f9 !important;
+  border: 1px solid rgba(255,255,255,0.14) !important;
+}
+
+/* Kill chrome focus glow */
+.modal-box input:focus-visible {
+  outline: none !important;
+  box-shadow: 0 0 0 1px rgba(255,255,255,0.2) !important;
+}
+
+/* Also force neutral on amount input specifically */
+#amount {
+  background: linear-gradient(180deg, #0f0f12, #08080a) !important;
+  border: 1px solid rgba(255,255,255,0.14) !important;
+  color: #f1f5f9 !important;
+}
+/* ===== CENTER FINANCEFLOW LOGO ICON ===== */
+
+.logo-icon {
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  line-height: 1 !important;
+}
+
+.logo-icon svg,
+.logo-icon img {
+  display: block;
+  margin: 0 auto;
+}
+
+/* If you're using an emoji */
+.logo-icon {
+  font-size: 22px;
+}
+/* ===== FINTECH CONTRAST + CARD SEPARATION ===== */
+
+:root {
+  --card-bg: linear-gradient(180deg, rgba(18,18,18,0.92), rgba(10,10,10,0.96));
+  --card-border: rgba(255,255,255,0.06);
+  --card-highlight: rgba(255,255,255,0.04);
+  --card-shadow: 0 30px 60px rgba(0,0,0,0.85);
+}
+
+/* Card surface */
+.card {
+  background: var(--card-bg) !important;
+  border: 1px solid var(--card-border) !important;
+  box-shadow:
+    var(--card-shadow),
+    inset 0 1px 0 var(--card-highlight) !important;
+}
+
+/* Slight lift on hover */
+.card:hover {
+  transform: translateY(-2px);
+  box-shadow:
+    0 36px 70px rgba(0,0,0,0.95),
+    inset 0 1px 0 rgba(255,255,255,0.06);
+}
+
+/* Make the background a bit softer so cards pop */
+body {
+  background: radial-gradient(circle at top, #0a0a0a, #000000) !important;
+}
+
+/* Improve text contrast on cards */
+.card h2 {
+  color: rgba(255,255,255,0.6) !important;
+}
+
+.card p,
+.card span,
+.card li {
+  color: rgba(255,255,255,0.82);
+}
+
+/* Separate stacked cards better */
+.main-grid,
+.left-column,
+.right-column {
+  gap: 36px !important;
+}
+
+/* Optional: subtle top glow separator */
+.card::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  pointer-events: none;
+  box-shadow: inset 0 1px 0 rgba(255,255,255,0.05);
+}
+.modal-close {
+  all: unset !important;
+  position: absolute !important;
+  top: -14px !important;
+  right: -14px !important;
+  width: 28px !important;
+  height: 28px !important;
+  border-radius: 50% !important;
+  background: rgba(2,6,23,0.9) !important;
+  border: 1px solid rgba(255,255,255,0.08) !important;
+  color: #e5e7eb !important;
+  font-size: 14px !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  cursor: pointer !important;
+  backdrop-filter: blur(10px) !important;
+  box-shadow: 0 6px 18px rgba(0,0,0,0.6) !important;
+  transition: all 0.2s ease !important;
+  z-index: 999 !important;
+}
+
+.modal-close:hover {
+  background: rgba(45,212,191,0.18) !important;
+  border-color: #2dd4bf !important;
+  color: #ffffff !important;
+  transform: scale(1.12) !important;
+}
+/* ===== FORCE FLOATING CLOSE ICON ===== */
+
+.modal-close {
+  all: unset !important;
+  position: absolute !important;
+  top: -14px !important;
+  right: -14px !important;
+  width: 28px !important;
+  height: 28px !important;
+  border-radius: 50% !important;
+  background: rgba(2,6,23,0.9) !important;
+  border: 1px solid rgba(255,255,255,0.08) !important;
+  color: #e5e7eb !important;
+  font-size: 14px !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  cursor: pointer !important;
+  backdrop-filter: blur(10px) !important;
+  box-shadow: 0 6px 18px rgba(0,0,0,0.6) !important;
+  transition: all 0.2s ease !important;
+  z-index: 999 !important;
+}
+
+.modal-close:hover {
+  background: rgba(45,212,191,0.18) !important;
+  border-color: #2dd4bf !important;
+  color: #ffffff !important;
+  transform: scale(1.12) !important;
+}
+/* ===== MODAL CLOSE BUTTON ===== */
+
+.modal-box {
+  position: relative;
+}
+
+.modal-close {
+  position: absolute;
+  top: 14px;
+  right: 14px;
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  border: 1px solid rgba(255,255,255,0.08);
+  background: rgba(15,23,42,0.85);
+  color: #94a3b8;
+  font-size: 16px;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.2s ease;
+  backdrop-filter: blur(12px);
+}
+
+.modal-close:hover {
+  color: #ffffff;
+  background: rgba(45,212,191,0.15);
+  border-color: #2dd4bf;
+  transform: scale(1.05);
+}
+/* ---- Force close button highlight to be white ---- */
+.modal-close:hover,
+.modal-close:focus {
+  background: rgba(255,255,255,0.12) !important;
+  border-color: rgba(255,255,255,0.8) !important;
+  color: #ffffff !important;
+  box-shadow: 0 0 0 1px rgba(255,255,255,0.5) !important;
+}
+/* ---- Make Quick Tips match dark fintech theme ---- */
+.card.tips {
+  background: linear-gradient(
+    180deg,
+    rgba(255,255,255,0.04),
+    rgba(255,255,255,0.015)
+  );
+  border: 1px solid rgba(255,255,255,0.08);
+  box-shadow:
+    inset 0 1px 0 rgba(255,255,255,0.04),
+    0 20px 40px rgba(0,0,0,0.6);
+  backdrop-filter: blur(16px);
+}
+
+.card.tips h2 {
+  color: rgba(255,255,255,0.9);
+  font-weight: 600;
+}
+
+.card.tips li {
+  color: rgba(255,255,255,0.75);
+  line-height: 1.6;
+}
+
+.card.tips li::marker {
+  color: rgba(255,255,255,0.4);
+}
